@@ -1,16 +1,20 @@
 name: Build VST3
-on: [push]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
       - name: Configure
-        run: cmake -B build -S .
+        run: cmake -B build -S . -A x64
       - name: Build
-        run: cmake --build build --config Release
+        run: cmake --build build --config Release --target LIMINAL_exe_VST3 --parallel
       - name: Upload VST3
         uses: actions/upload-artifact@v4
         with:
           name: LIMINAL_exe_VST3
           path: build/LIMINAL_exe_artefacts/Release/VST3
+          if-no-files-found: error

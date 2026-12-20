@@ -27,10 +27,13 @@ public:
 
     juce::AudioProcessorValueTreeState state;
     void generateScene();
+    void loadPreset(int presetIndex);
 private:
-    juce::dsp:: Reverb reverb;
+    juce::dsp::Reverb reverb;
     juce::Random random;
-    float phase1 = 0.0f, phase2 = 0.0f, noiseState = 0.0f;
+    float phase1 = 0.0f, phase2 = 0.0f, phase3 = 0.0f;
+    float midiFrequency = 55.0f;
+    bool midiActive = false;
     juce::AudioProcessorValueTreeState::ParameterLayout createParameters();
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(LiminalAudioProcessor)
 };
